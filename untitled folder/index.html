@@ -850,8 +850,8 @@
                 try {
                     const j = await Promise.any(attempts);
                     if (j.token) { redgifsToken = j.token; return redgifsToken; }
-                } catch (e) { 
-                    console.error('RG Auth failed — all paths exhausted'); 
+                } catch (e) {
+                    console.error('RG Auth failed — all paths exhausted');
                     tokenFetchingPromise = null; // Reset so next call retries
                 }
                 return null;
@@ -874,6 +874,7 @@
             activeRGResolves++;
             try { await resolveRedGifs(task.id, task.containerId, false); } catch (e) { }
             activeRGResolves--;
+            processRGQueue();
         }
         setTimeout(() => document.getElementById('hint').classList.add('gone'), 4200);
 
@@ -897,7 +898,7 @@
         document.getElementById('overlay').addEventListener('click', e => { if (e.target.id === 'overlay') closeModal(); });
         document.getElementById('sinput').addEventListener('keydown', e => { if (e.key === 'Enter') loadFeed(); });
 
-        async function redditRace(path, timeoutMs = 7000) {
+        async function redditRace(path, timeoutMs = 12000) {
             const baseUrl = `https://www.reddit.com${path}${path.includes('?') ? '&' : '?'}cb=${Date.now()}`;
             return new Promise(resolve => {
                 let settled = false; let attempts = 0; const total = PROXY_FNS.length;

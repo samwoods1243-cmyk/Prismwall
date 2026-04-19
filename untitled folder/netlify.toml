@@ -1,0 +1,15 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# Route /api/redgifs/auth → rg-auth function
+[[redirects]]
+  from = "/api/redgifs/auth"
+  to = "/.netlify/functions/rg-auth"
+  status = 200
+
+# Route /api/redgifs/proxy/GIFID → rg-proxy function with id param
+[[redirects]]
+  from = "/api/redgifs/proxy/:id"
+  to = "/.netlify/functions/rg-proxy?id=:id"
+  status = 200
